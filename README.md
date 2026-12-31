@@ -1,8 +1,8 @@
 # 🧬 GenomeZ
 
-> A modern, full-stack bioinformatics web platform for practical **Genomics and Proteomics sequence analysis**.
+GenomeZ is a Django web application for exploring DNA, RNA, and protein sequences in a browser. Guests can run local analyses and export results. Sequence identification requires an account.
 
-GenomeZ is a Django-based web application that brings common bioinformatics workflows into a clean, browser-based interface. It separates **Genomics** and **Proteomics** into dedicated workspaces, keeps common analysis accessible to guests, and adds authenticated access for database-backed sequence identification.
+[Local development](#local-development) · [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/adityatiwari-git/GenomeZ/releases) · [MIT License](LICENSE)
 
 ---
 
@@ -514,58 +514,42 @@ gunicorn>=23,<24
 
 ---
 
-# 🚀 Local Development
+# Local development
 
-## Clone
+The following steps use Python 3.12 and SQLite. Use a case-sensitive filesystem for a full checkout, as explained in [Contributing](CONTRIBUTING.md#set-up-your-fork).
 
 ```bash
 git clone https://github.com/adityatiwari-git/GenomeZ.git
 cd GenomeZ
 ```
 
-## Create virtual environment
+## Create and activate a virtual environment
 
-Windows:
+Use these commands in a Linux or macOS terminal.
 
-```powershell
-python -m venv .venv
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-Activate:
+On Windows, use PowerShell.
 
 ```powershell
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation, use the interpreter directly:
+If PowerShell blocks activation, replace `python` in the following commands with `.\.venv\Scripts\python.exe`.
 
-```powershell
-.\.venv\Scripts\python.exe
+## Start the development server
+
+```bash
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
 ```
 
-## Install dependencies
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-## Migrate
-
-```powershell
-.\.venv\Scripts\python.exe manage.py migrate
-```
-
-## Run
-
-```powershell
-.\.venv\Scripts\python.exe manage.py runserver
-```
-
-Open:
-
-```text
-http://127.0.0.1:8000/
-```
+Open [GenomeZ locally](http://127.0.0.1:8000/). The repository includes `sample.fasta`, `sample_rna.fasta`, and `sample_protein.fasta` for trying the interface.
 
 ---
 
@@ -642,7 +626,7 @@ The Analyzer stores the latest sequence, sequence type, and generated results in
 
 ---
 
-# 🧪 Testing
+# Testing
 
 The project contains Django tests for the main application areas.
 
@@ -671,10 +655,12 @@ Authentication tests cover:
 
 Proteomics tests cover its implemented protein-analysis workflows.
 
-Run:
+With the virtual environment active, build the static-file manifest before running the tests. WhiteNoise needs it when Django renders pages during tests.
 
-```powershell
-.\.venv\Scripts\python.exe manage.py test
+```bash
+python manage.py check
+python manage.py collectstatic --noinput
+python manage.py test
 ```
 
 ---
@@ -785,49 +771,24 @@ GenomeZ is still an evolving project.
 - TXT/FASTA are the active export paths; PDF generation is not currently the primary active report workflow.
 - Sequence identification represents database similarity searching, not a guaranteed biological diagnosis or definitive annotation.
 - There is no payment/subscription system.
-- No open-source license is currently declared.
 
 ---
 
 # 🤝 Contributing
 
-A typical development workflow is:
-
-```text
-Create / update branch
-       │
-       ▼
-Implement feature
-       │
-       ▼
-Run tests
-       │
-       ▼
-Commit
-       │
-       ▼
-Open Pull Request
-```
-
-Before submitting changes:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py test
-```
+Found a bug or want to improve GenomeZ? See [CONTRIBUTING.md](CONTRIBUTING.md) for issue reporting, local setup, testing, and pull requests.
 
 ---
 
 # 📜 License
 
-No open-source license is currently declared in this repository.
-
-Until a license is added, the code should be treated as **all rights reserved** rather than assuming permission to reuse, modify, or redistribute it.
+GenomeZ is available under the [MIT License](LICENSE). Include the copyright and permission notices in all copies or substantial portions of the software.
 
 ---
 
-# 👨‍💻 Author
+# 👨‍💻 Authors
 
-**Aditya Tiwari**
+[Aditya Tiwari](https://github.com/adityatiwari-git) and [Gouri Mishra](https://github.com/gouri0209m-ux)
 
 GenomeZ is a practical bioinformatics engineering project combining:
 
@@ -882,4 +843,4 @@ The workflow does not use Claude, OpenAI, or another external AI coding service.
 
 ## Testing Notes
 
-GenomeZ uses the Django test suite to validate existing application behaviour. Run `python manage.py check` for Django configuration checks and `python manage.py test` to run the automated tests before submitting changes.
+Follow the [testing instructions](#testing) to build the static-file manifest and run the Django checks and test suite.
